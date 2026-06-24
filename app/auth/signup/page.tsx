@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { SubmitEvent, useState } from "react";
 import styles from "../auth.module.css";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
 export default function SignupPage() {
   const [email, setEmail] = useState("");
@@ -11,14 +13,21 @@ export default function SignupPage() {
   const passwordsDoNotMatch =
     confirmPassword.length > 0 && password !== confirmPassword;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
 
     if (passwordsDoNotMatch) {
       return;
     }
 
-    console.log({ email, password, confirmPassword });
+    // sign up with email and password
+    try {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      console.log('signed up successfully:', result.user);
+    }
+    catch (error) {
+      console.log(error);
+    }
   }
 
   return (
