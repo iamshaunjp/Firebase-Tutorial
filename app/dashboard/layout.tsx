@@ -4,13 +4,24 @@ import { signOut } from "firebase/auth";
 import styles from "./dashboard.module.css";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
+import { useRouter } from 'next/navigation'
+import { useEffect } from "react";
 
 export default function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const user = useAuth()
+  const { user, loading } = useAuth()
+  const router = useRouter()
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace('/auth/login')
+    }
+  }, [loading, user, router])
+
+  if (loading || !user) return null
 
   const handleClick = async () => {
     await signOut(auth)
