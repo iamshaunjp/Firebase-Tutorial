@@ -5,10 +5,12 @@ import { SubmitEvent, useState } from "react";
 import styles from "../auth.module.css";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const user = useAuth()
 
   async function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
