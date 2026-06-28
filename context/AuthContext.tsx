@@ -21,18 +21,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser)
-      
-      if (loading) {
-        setLoading(false)
-      }
-      console.log("auth change:", firebaseUser)
-    })
-    return unsubscribe
-  }, [])
-
   return (
     <AuthContext.Provider value={{ user, loading }}>
       {children}
