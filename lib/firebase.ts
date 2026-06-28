@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAZpcz8gUO6I9Rc1Dbo6lRZl47GiJld0Oc",
@@ -14,3 +15,4 @@ const app = initializeApp(firebaseConfig);
 
 // export services
 export const auth = getAuth(app);
+export const db = getFirestore(app);
