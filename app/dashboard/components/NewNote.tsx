@@ -2,30 +2,14 @@
 
 import { useState } from "react";
 import styles from "../dashboard.module.css";
-import { db } from "@/lib/firebase";
-import { addDoc, collection } from "firebase/firestore";
-import { useAuth } from "@/context/AuthContext";
 
 export default function NewNote() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const { user } = useAuth()
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
-
-    try {
-      const doc = await addDoc(collection(db, 'notes'), {
-        title,
-        content,
-        userId: user?.uid
-      });
-
-      console.log('document created with do id:', doc.id)
-    }
-    catch (error) {
-      console.log(error)
-    }
+    console.log({ title, content })
 
     // reset state
     setTitle("")
