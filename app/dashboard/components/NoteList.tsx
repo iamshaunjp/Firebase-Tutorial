@@ -3,7 +3,7 @@
 import styles from "../dashboard.module.css";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
-import { collection, deleteDoc, doc, onSnapshot } from "firebase/firestore";
+import { collection, onSnapshot } from "firebase/firestore";
 import { Trash2 } from "lucide-react";
 
 interface NoteData {
@@ -17,15 +17,6 @@ interface Note extends NoteData {
 
 export default function NoteList() {
   const [notes, setNotes] = useState<Note[]>([])
-
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteDoc(doc(db, 'notes', id))
-    }
-    catch (error) {
-      console.log(error)
-    }
-  }
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, 'notes'), snapshot => {
@@ -47,8 +38,10 @@ export default function NoteList() {
         <div key={note.id} className={styles.noteCard}>
           <h3 className={styles.noteCardTitle}>{note.title}</h3>
           <p className={styles.noteCardContent}>{note.content}</p>
+
+          {/* delete button */}
           <div className={styles.noteCardFooter}>
-            <button className={styles.deleteButton} onClick={() => handleDelete(note.id)}>
+            <button className={styles.deleteButton}>
               <Trash2 size={15} />
             </button>
           </div>
