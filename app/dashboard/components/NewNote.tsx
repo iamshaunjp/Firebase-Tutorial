@@ -18,7 +18,7 @@ export default function NewNote() {
       const doc = await addDoc(collection(db, 'notes'), {
         title,
         content,
-        userId: user?.uid
+        uid: user?.uid
       });
 
       console.log('document created with do id:', doc.id)
